@@ -13,6 +13,8 @@
 
 所有页面共用根目录的 `styles.css`。`_headers` 和 `_redirects` 是 Cloudflare Pages 的配置文件。
 
+`app-ads.txt` 是 Google AdMob 的授权卖家文件，必须放在域名根目录。AdMob 会从 App Store 上的「开发者网站」（营销网址）所在域名抓取它，所以用 AdMob 的 App 要把营销网址设成本站域名。
+
 ## Cloudflare Pages 设置
 
 - Framework preset：None
