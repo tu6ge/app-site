@@ -1,0 +1,15 @@
+/chengyu            /chengyu/support/            302
+/chengyu/           /chengyu/support/            302
+/ideascape          /ideascape/support/          302
+/ideascape/         /ideascape/support/          302
+/cannons            /cannons/support/            302
+/cannons/           /cannons/support/            302
+/en/ideascape       /en/ideascape/support/       302
+/en/ideascape/      /en/ideascape/support/       302
+/en/cannons         /en/cannons/support/         302
+/en/cannons/        /en/cannons/support/         302
+
+/textglow           /ideascape/support/          301
+/textglow/*         /ideascape/:splat            301
+/dapao              /cannons/support/            301
+/dapao/*            /cannons/:splat              301
