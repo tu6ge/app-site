@@ -4,12 +4,18 @@
 /ideascape/         /ideascape/support/          302
 /cannons            /cannons/support/            302
 /cannons/           /cannons/support/            302
+/duostrike          /duostrike/support/          302
+/duostrike/         /duostrike/support/          302
 /en/ideascape       /en/ideascape/support/       302
 /en/ideascape/      /en/ideascape/support/       302
 /en/cannons         /en/cannons/support/         302
 /en/cannons/        /en/cannons/support/         302
+/en/duostrike       /en/duostrike/support/       302
+/en/duostrike/      /en/duostrike/support/       302
 
 /textglow           /ideascape/support/          301
 /textglow/*         /ideascape/:splat            301
 /dapao              /cannons/support/            301
 /dapao/*            /cannons/:splat              301
+/erdingyi           /duostrike/support/          301
+/erdingyi/*         /duostrike/:splat            301

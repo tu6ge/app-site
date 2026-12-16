@@ -10,6 +10,7 @@
 | 成语星球 | `/chengyu/support/`、`/chengyu/privacy/` | — |
 | 意景 Ideascape | `/ideascape/support/`、`/ideascape/privacy/` | `/en/ideascape/support/`、`/en/ideascape/privacy/` |
 | 大炮 vs 小兵 Cannons vs Soldiers | `/cannons/support/`、`/cannons/privacy/` | `/en/cannons/support/`、`/en/cannons/privacy/` |
+| 二顶一 Duo Strike | `/duostrike/support/`、`/duostrike/privacy/` | `/en/duostrike/support/`、`/en/duostrike/privacy/` |
 
 所有页面共用根目录的 `styles.css`。`_headers` 和 `_redirects` 是 Cloudflare Pages 的配置文件。
 
