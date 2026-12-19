@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>隐私政策 — 二顶一</title>
-  <meta name="description" content="二顶一的隐私政策：对局数据保存在设备上，联机由苹果 Game Center 提供，没有广告和第三方统计。">
+  <meta name="description" content="二顶一的隐私政策：对局数据保存在设备上，广告由 Google AdMob 提供，联机由苹果 Game Center 提供。">
   <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
@@ -30,17 +30,38 @@
     <article class="wrap prose">
       <p class="kicker">隐私</p>
       <h1>隐私政策</h1>
-      <p class="updated">更新于 <time datetime="2026-12-16">2026年12月16日</time></p>
-      <p class="page-lead">二顶一（英文名 Duo Strike，以下称「本游戏」）由 tu6ge 开发。本游戏没有自己的服务器和账号系统。同屏双人和人机对战可以在不联网的情况下使用；联机对局由苹果的 Game Center 提供。本页说明会处理哪些数据。</p>
+      <p class="updated">更新于 <time datetime="2026-12-19">2026年12月19日</time></p>
+      <p class="page-lead">二顶一（英文名 Duo Strike，以下称「本游戏」）由 tu6ge 开发。本游戏没有自己的服务器和账号系统。游戏里的广告由 Google AdMob 提供（通过付费下载获得本游戏的情况除外），联机对局由苹果的 Game Center 提供。本页说明这些功能会处理哪些数据。</p>
 
       <h2>保存在设备上的数据</h2>
       <p>以下内容只保存在你的设备上，开发者无法查看：</p>
       <ul>
-        <li>人机对战的难度和先后手偏好</li>
+        <li>设置：语言偏好、音效开关，以及人机对战的难度和先后手偏好</li>
         <li>没下完的本地双人或人机对局，方便下次继续</li>
         <li>已结束的联机对局记录（对手昵称、走法、结果等），用于本机战绩统计</li>
+        <li>若你通过付费下载获得本游戏，用于记录免广告状态的本地缓存</li>
       </ul>
       <p>删除本游戏，这些数据会一起删除。</p>
+
+      <h2>广告（Google AdMob）</h2>
+      <p>对局页面底部会显示横幅广告，由 Google AdMob 提供。广告收入用来支持游戏的开发和维护。</p>
+      <p>为了投放广告、统计广告效果和防止作弊，Google 的广告 SDK 可能会收集：</p>
+      <ul>
+        <li>设备和网络信息，例如设备型号、系统版本、IP 地址，以及由 IP 地址推断的大致位置</li>
+        <li>广告的展示和点击记录</li>
+        <li>广告标识符（IDFA），<strong>仅在你允许追踪后</strong></li>
+        <li>崩溃和性能等诊断信息</li>
+      </ul>
+      <p>这些数据由 Google 按其政策处理，详见 <a href="https://policies.google.com/privacy">Google 隐私权政策</a> 和 <a href="https://policies.google.com/technologies/partner-sites">Google 如何使用来自合作伙伴网站或应用的信息</a>。开发者收不到能识别你个人身份的数据，只能在 AdMob 后台看到汇总的广告统计。</p>
+
+      <h2>付费下载免广告</h2>
+      <p>如果你在适用地区通过付费下载获得本游戏，本游戏会通过苹果的 StoreKit 在本机核对 App Store 购买记录（首次购买日期和当前商店地区）来确认免广告状态。确认后，本游戏不会初始化 Google 广告 SDK，也不会弹出广告同意或追踪授权提示。核对由苹果系统完成，开发者无法获取你的 Apple ID 或付款信息。</p>
+
+      <h2>追踪授权和广告同意</h2>
+      <ul>
+        <li><strong>广告同意：</strong>在欧洲经济区、英国、瑞士以及美国部分州等需要征求同意的地区，本游戏会通过 Google 的同意管理工具（UMP），询问你对广告数据处理的选择。在这些地区，可以随时在游戏的「设置」→「隐私选项」里修改。</li>
+        <li><strong>追踪授权：</strong>本游戏会通过苹果的系统弹窗询问是否允许追踪。允许后，广告可能根据你的兴趣做个性化；不允许也能正常游戏，广告会变成非个性化的。之后可以在系统「设置」→「隐私与安全性」→「跟踪」里随时修改。</li>
+      </ul>
 
       <h2>Game Center</h2>
       <p>联机对战使用苹果的 Game Center。使用时，苹果会处理你的 Game Center 昵称、头像，以及对局中的走棋、悔棋申请、认输和快捷短语等。对手会看到你的 Game Center 昵称。这些数据由苹果按 <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a> 处理。</p>
@@ -50,8 +71,7 @@
       <ul>
         <li>不需要注册账号，不要求填写姓名、邮箱或其他个人资料</li>
         <li>不使用麦克风、相机、相册、通讯录或精确位置</li>
-        <li>没有广告，没有第三方统计或追踪工具</li>
-        <li>除上面提到的苹果之外，不把数据交给其他第三方</li>
+        <li>除上面提到的 Google 和苹果之外，不把数据交给其他第三方</li>
         <li>不出售个人信息</li>
       </ul>
 
@@ -60,8 +80,11 @@
 
       <h2>你的选择</h2>
       <ul>
+        <li>拒绝或撤回追踪授权：系统「设置」→「隐私与安全性」→「跟踪」</li>
+        <li>修改广告同意（适用地区）：游戏「设置」→「隐私选项」</li>
         <li>不使用 Game Center：不登录，或在系统「设置」→「Game Center」退出</li>
         <li>删除设备上的游戏数据：删除本游戏</li>
+        <li>与 Google 广告相关的数据请求：参见 <a href="https://policies.google.com/privacy">Google 隐私权政策</a></li>
       </ul>
 
       <h2>联系我们</h2>
@@ -71,7 +94,7 @@
       <p>本网站用来提供技术支持和刊登隐私政策。网站不使用分析工具，不设置追踪用的 Cookie，也不通过表单收集个人信息。</p>
 
       <h2>这份政策如何更新</h2>
-      <p>如果以后有变化（例如加入广告或新的联网功能），我们会直接修改本页内容，并更新上面的日期。</p>
+      <p>如果以后有变化，我们会直接修改本页内容，并更新上面的日期。</p>
       <p>若对这份政策有疑问，请写信到 <a href="mailto:tu6ge@qq.com">tu6ge@qq.com</a>。</p>
       <p class="end-links">使用上的问题，请看<a href="/duostrike/support/">技术支持</a>。</p>
     </article>
