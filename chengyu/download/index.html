@@ -29,7 +29,7 @@
     <article class="wrap">
       <p class="kicker">成语星球</p>
       <h1>打开或下载</h1>
-      <p class="page-lead">已安装会尝试直接打开 App。还没有的话，从下面选择你的应用商店。</p>
+      <p class="page-lead">已安装会尝试打开 App。未安装将跳转到应用商店。</p>
       <p id="open-hint" class="open-hint">正在尝试打开成语星球…</p>
 
       <a id="open-app" class="button button-light" href="chengyuplanet://open" style="margin-top:12px">打开成语星球</a>
@@ -47,8 +47,26 @@
 
   <script>
     (function () {
+      var STORES = {
+        apple: "https://apps.apple.com/app/id6825685699",
+        xiaomi: "https://m.malink.cn/s/6fABra",
+        samsung: "https://galaxystore.samsung.com/detail/000009390971",
+        honor: "https://appgallery.huawei.com/app/C104602747"
+      };
+
       var list = document.getElementById("store-list");
       var hint = document.getElementById("open-hint");
+      var leftForApp = false;
+
+      function pickStore() {
+        var ua = navigator.userAgent || "";
+        if (/iPhone|iPad|iPod/i.test(ua)) return "apple";
+        if (/Huawei|Honor|Harmony/i.test(ua)) return "honor";
+        if (/Samsung|SM-/i.test(ua)) return "samsung";
+        if (/Miui|Xiaomi|Redmi|BlackShark/i.test(ua)) return "xiaomi";
+        if (/Android/i.test(ua)) return "xiaomi";
+        return "apple";
+      }
 
       function markPrimary(store) {
         var links = list.querySelectorAll("[data-store]");
@@ -62,24 +80,27 @@
         }
       }
 
-      var ua = navigator.userAgent || "";
-      if (/iPhone|iPad|iPod|Macintosh/i.test(ua)) {
-        markPrimary("apple");
-      } else if (/Huawei|Honor|Harmony/i.test(ua)) {
-        markPrimary("honor");
-      } else if (/Samsung|SM-/i.test(ua)) {
-        markPrimary("samsung");
-      } else if (/Miui|Xiaomi|Redmi|BlackShark/i.test(ua)) {
-        markPrimary("xiaomi");
-      } else {
-        markPrimary("apple");
+      function goStore(store) {
+        window.location.replace(STORES[store] || STORES.apple);
       }
 
-      // Universal Links handle installed users; scheme is a short fallback.
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) leftForApp = true;
+      });
+      window.addEventListener("pagehide", function () {
+        leftForApp = true;
+      });
+
+      var store = pickStore();
+      markPrimary(store);
+
+      // Universal Link already failed if this page is showing; try scheme, then store.
       window.location.href = "chengyuplanet://open";
       setTimeout(function () {
-        hint.textContent = "没有自动打开的话，点「打开成语星球」，或直接下载。";
-      }, 1200);
+        if (leftForApp || document.hidden) return;
+        hint.textContent = "正在前往应用商店…";
+        goStore(store);
+      }, 1400);
     })();
   </script>
 </body>
