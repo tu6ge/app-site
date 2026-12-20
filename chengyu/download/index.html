@@ -35,7 +35,7 @@
       <a id="open-app" class="button button-light" href="chengyuplanet://open" style="margin-top:12px">打开成语星球</a>
 
       <div class="store-list" id="store-list" aria-label="下载成语星球">
-        <a class="button" data-store="apple" href="https://apps.apple.com/app/id6825685699">App Store 下载</a>
+        <a class="button" data-store="apple" href="https://apps.apple.com/cn/app/id6825685699">App Store 下载</a>
         <a class="button" data-store="xiaomi" href="https://m.malink.cn/s/6fABra">小米应用商店下载</a>
         <a class="button" data-store="samsung" href="https://galaxystore.samsung.com/detail/000009390971">三星应用商店下载</a>
         <a class="button" data-store="honor" href="https://appgallery.huawei.com/app/C104602747">荣耀应用市场下载</a>
@@ -48,7 +48,7 @@
   <script>
     (function () {
       var STORES = {
-        apple: "https://apps.apple.com/app/id6825685699",
+        apple: "https://apps.apple.com/cn/app/id6825685699",
         xiaomi: "https://m.malink.cn/s/6fABra",
         samsung: "https://galaxystore.samsung.com/detail/000009390971",
         honor: "https://appgallery.huawei.com/app/C104602747"
@@ -56,11 +56,11 @@
 
       var list = document.getElementById("store-list");
       var hint = document.getElementById("open-hint");
-      var leftForApp = false;
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
 
       function pickStore() {
-        var ua = navigator.userAgent || "";
-        if (/iPhone|iPad|iPod/i.test(ua)) return "apple";
+        if (isIOS) return "apple";
         if (/Huawei|Honor|Harmony/i.test(ua)) return "honor";
         if (/Samsung|SM-/i.test(ua)) return "samsung";
         if (/Miui|Xiaomi|Redmi|BlackShark/i.test(ua)) return "xiaomi";
@@ -84,6 +84,18 @@
         window.location.replace(STORES[store] || STORES.apple);
       }
 
+      var store = pickStore();
+      markPrimary(store);
+
+      // iOS: landing page means Universal Link did not open the app — go to App Store.
+      // Skipping custom scheme avoids the “无法打开” alert that blocks the redirect.
+      if (isIOS) {
+        hint.textContent = "正在前往 App Store…";
+        goStore("apple");
+        return;
+      }
+
+      var leftForApp = false;
       document.addEventListener("visibilitychange", function () {
         if (document.hidden) leftForApp = true;
       });
@@ -91,10 +103,6 @@
         leftForApp = true;
       });
 
-      var store = pickStore();
-      markPrimary(store);
-
-      // Universal Link already failed if this page is showing; try scheme, then store.
       window.location.href = "chengyuplanet://open";
       setTimeout(function () {
         if (leftForApp || document.hidden) return;

@@ -33,7 +33,7 @@
       <p id="open-hint" class="open-hint" hidden>如果没有自动跳转，请点下方按钮。</p>
 
       <div class="store-list" id="store-list" aria-label="下载成语星球">
-        <a class="button" data-store="apple" href="https://apps.apple.com/app/id6825685699">App Store 下载</a>
+        <a class="button" data-store="apple" href="https://apps.apple.com/cn/app/id6825685699">App Store 下载</a>
         <a class="button" data-store="xiaomi" href="https://m.malink.cn/s/6fABra">小米应用商店下载</a>
         <a class="button" data-store="samsung" href="https://galaxystore.samsung.com/detail/000009390971">三星应用商店下载</a>
         <a class="button" data-store="honor" href="https://appgallery.huawei.com/app/C104602747">荣耀应用市场下载</a>
@@ -46,7 +46,7 @@
   <script>
     (function () {
       var STORES = {
-        apple: "https://apps.apple.com/app/id6825685699",
+        apple: "https://apps.apple.com/cn/app/id6825685699",
         xiaomi: "https://m.malink.cn/s/6fABra",
         samsung: "https://galaxystore.samsung.com/detail/000009390971",
         honor: "https://appgallery.huawei.com/app/C104602747"
@@ -58,11 +58,11 @@
       var lead = document.getElementById("idiom-lead");
       var hint = document.getElementById("open-hint");
       var list = document.getElementById("store-list");
-      var leftForApp = false;
+      var ua = navigator.userAgent || "";
+      var isIOS = /iPhone|iPad|iPod/i.test(ua);
 
       function pickStore() {
-        var ua = navigator.userAgent || "";
-        if (/iPhone|iPad|iPod/i.test(ua)) return "apple";
+        if (isIOS) return "apple";
         if (/Huawei|Honor|Harmony/i.test(ua)) return "honor";
         if (/Samsung|SM-/i.test(ua)) return "samsung";
         if (/Miui|Xiaomi|Redmi|BlackShark/i.test(ua)) return "xiaomi";
@@ -86,13 +86,6 @@
         window.location.replace(STORES[store] || STORES.apple);
       }
 
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) leftForApp = true;
-      });
-      window.addEventListener("pagehide", function () {
-        leftForApp = true;
-      });
-
       var store = pickStore();
       markPrimary(store);
 
@@ -100,15 +93,14 @@
         title.textContent = "链接无效";
         lead.innerHTML = "缺少成语参数。请打开 <a href=\"/chengyu/download/\">下载页</a>，或查看 <a href=\"/chengyu/support/\">技术支持</a>。";
         document.title = "链接无效 — 成语星球";
-        setTimeout(function () {
-          if (!leftForApp) goStore(store);
-        }, 800);
+        setTimeout(function () { goStore(store); }, 600);
         return;
       }
 
       title.textContent = text;
       document.title = text + " — 成语星球";
       lead.textContent = "正在打开「" + text + "」。未安装将跳转到应用商店。";
+      hint.hidden = false;
 
       var scheme = "chengyuplanet://idiom/" + encodeURIComponent(text);
       var openLink = document.createElement("a");
@@ -118,8 +110,23 @@
       openLink.style.marginTop = "8px";
       list.parentNode.insertBefore(openLink, list);
 
-      hint.hidden = false;
-      // Universal Link already failed if this page is showing; try scheme, then store.
+      // iOS: this page only loads when Universal Link did not open the app
+      // (usually not installed). Custom scheme then pops “无法打开” and can
+      // cancel the store redirect — so go straight to App Store.
+      if (isIOS) {
+        hint.textContent = "正在前往 App Store…";
+        goStore("apple");
+        return;
+      }
+
+      var leftForApp = false;
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) leftForApp = true;
+      });
+      window.addEventListener("pagehide", function () {
+        leftForApp = true;
+      });
+
       window.location.href = scheme;
       setTimeout(function () {
         if (leftForApp || document.hidden) return;
