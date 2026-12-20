@@ -730,3 +730,42 @@ details p {
     grid-template-columns: 2.6rem 1fr;
   }
 }
+
+/* Chengyu share / download landing */
+.store-list {
+  display: grid;
+  gap: 12px;
+  margin: 28px 0 8px;
+}
+
+.store-list .button {
+  width: 100%;
+}
+
+.store-list .button.is-primary {
+  box-shadow: 0 10px 28px rgba(15, 92, 173, 0.28);
+}
+
+.store-list .button.is-secondary {
+  background: #fff;
+  color: var(--band);
+  border: 1px solid rgba(28, 36, 48, 0.12);
+}
+
+.store-list .button.is-secondary:hover {
+  background: #e7f1fb;
+}
+
+.idiom-hero {
+  font-size: clamp(40px, 10vw, 64px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  margin: 8px 0 12px;
+}
+
+.open-hint {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 8px;
+}

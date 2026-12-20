@@ -7,7 +7,11 @@
 | App | 中文 | English |
 |---|---|---|
 | 云朵拼音 | `/pinyin/`、`/pinyin/support/`、`/pinyin/privacy/` | — |
-| 成语星球 | `/chengyu/support/`、`/chengyu/privacy/` | — |
+| 成语星球 | `/chengyu/support/`、`/chengyu/privacy/`、`/chengyu/idiom/`（详情分享深链）、`/chengyu/download/`（海报打开/下载） | — |
+
+成语星球分享约定见 [`chengyu/ANDROID_SHARE.md`](chengyu/ANDROID_SHARE.md)。Universal Links 配置在 `/.well-known/apple-app-site-association`。
+
+**部署：** 把本仓库推到 Cloudflare Pages 后，`/chengyu/idiom/`、`/chengyu/download/` 与 AASA 才会在 `https://app-site-8oq.pages.dev` 生效；App 侧 Associated Domains 才能验证通过。
 | 意景 Ideascape | `/ideascape/support/`、`/ideascape/privacy/` | `/en/ideascape/support/`、`/en/ideascape/privacy/` |
 | 大炮 vs 小兵 Cannons vs Soldiers | `/cannons/support/`、`/cannons/privacy/` | `/en/cannons/support/`、`/en/cannons/privacy/` |
 | 二顶一 Duo Strike | `/duostrike/support/`、`/duostrike/privacy/` | `/en/duostrike/support/`、`/en/duostrike/privacy/` |

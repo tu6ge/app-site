@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>成语星球</title>
+  <meta name="description" content="打开成语星球，查看这条成语的释义与练习。">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="32" height="32" alt="">
+        <span>成语星球</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/">全部 App</a>
+        <a href="/chengyu/support/">技术支持</a>
+        <a href="/chengyu/privacy/">隐私政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <article class="wrap">
+      <p class="kicker">成语详情</p>
+      <h1 id="idiom-title" class="idiom-hero">成语星球</h1>
+      <p id="idiom-lead" class="page-lead">正在尝试打开 App。若没有安装，请从下面选择商店下载。</p>
+      <p id="open-hint" class="open-hint" hidden>如果没有自动打开，请点下方「打开成语星球」，或直接下载。</p>
+
+      <div class="store-list" id="store-list" aria-label="下载成语星球">
+        <a class="button" data-store="apple" href="https://apps.apple.com/app/id6825685699">App Store 下载</a>
+        <a class="button" data-store="xiaomi" href="https://m.malink.cn/s/6fABra">小米应用商店下载</a>
+        <a class="button" data-store="samsung" href="https://galaxystore.samsung.com/detail/000009390971">三星应用商店下载</a>
+        <a class="button" data-store="honor" href="https://appgallery.huawei.com/app/C104602747">荣耀应用市场下载</a>
+      </div>
+
+      <p class="end-links"><a href="/chengyu/support/">技术支持</a> · <a href="/chengyu/download/">仅下载 App</a></p>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var text = (params.get("t") || "").trim();
+      var title = document.getElementById("idiom-title");
+      var lead = document.getElementById("idiom-lead");
+      var hint = document.getElementById("open-hint");
+      var list = document.getElementById("store-list");
+
+      function markPrimary(store) {
+        var links = list.querySelectorAll("[data-store]");
+        for (var i = 0; i < links.length; i++) {
+          var el = links[i];
+          if (el.getAttribute("data-store") === store) {
+            el.classList.add("is-primary");
+          } else {
+            el.classList.add("is-secondary");
+          }
+        }
+      }
+
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod|Macintosh/i.test(ua)) {
+        markPrimary("apple");
+      } else if (/Huawei|Honor|Harmony/i.test(ua)) {
+        markPrimary("honor");
+      } else if (/Samsung|SM-/i.test(ua)) {
+        markPrimary("samsung");
+      } else if (/Miui|Xiaomi|Redmi|BlackShark/i.test(ua)) {
+        markPrimary("xiaomi");
+      } else {
+        markPrimary("apple");
+      }
+
+      if (!text) {
+        title.textContent = "链接无效";
+        lead.innerHTML = "缺少成语参数。请打开 <a href=\"/chengyu/download/\">下载页</a>，或查看 <a href=\"/chengyu/support/\">技术支持</a>。";
+        document.title = "链接无效 — 成语星球";
+        return;
+      }
+
+      title.textContent = text;
+      document.title = text + " — 成语星球";
+      lead.textContent = "正在打开「" + text + "」。若没有安装成语星球，请从下面选择商店下载。";
+
+      var scheme = "chengyuplanet://idiom/" + encodeURIComponent(text);
+      var openLink = document.createElement("a");
+      openLink.className = "button button-light";
+      openLink.href = scheme;
+      openLink.textContent = "打开成语星球";
+      openLink.style.marginTop = "8px";
+      list.parentNode.insertBefore(openLink, list);
+
+      hint.hidden = false;
+      window.location.href = scheme;
+      setTimeout(function () {
+        hint.textContent = "没有自动打开的话，点「打开成语星球」，或直接下载。";
+      }, 1200);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>下载成语星球</title>
+  <meta name="description" content="下载或打开成语星球：App Store、小米、三星、荣耀应用市场。">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" width="32" height="32" alt="">
+        <span>成语星球</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/">全部 App</a>
+        <a href="/chengyu/support/">技术支持</a>
+        <a href="/chengyu/privacy/">隐私政策</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <article class="wrap">
+      <p class="kicker">成语星球</p>
+      <h1>打开或下载</h1>
+      <p class="page-lead">已安装会尝试直接打开 App。还没有的话，从下面选择你的应用商店。</p>
+      <p id="open-hint" class="open-hint">正在尝试打开成语星球…</p>
+
+      <a id="open-app" class="button button-light" href="chengyuplanet://open" style="margin-top:12px">打开成语星球</a>
+
+      <div class="store-list" id="store-list" aria-label="下载成语星球">
+        <a class="button" data-store="apple" href="https://apps.apple.com/app/id6825685699">App Store 下载</a>
+        <a class="button" data-store="xiaomi" href="https://m.malink.cn/s/6fABra">小米应用商店下载</a>
+        <a class="button" data-store="samsung" href="https://galaxystore.samsung.com/detail/000009390971">三星应用商店下载</a>
+        <a class="button" data-store="honor" href="https://appgallery.huawei.com/app/C104602747">荣耀应用市场下载</a>
+      </div>
+
+      <p class="end-links"><a href="/chengyu/support/">技术支持</a> · <a href="/chengyu/privacy/">隐私政策</a></p>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      var list = document.getElementById("store-list");
+      var hint = document.getElementById("open-hint");
+
+      function markPrimary(store) {
+        var links = list.querySelectorAll("[data-store]");
+        for (var i = 0; i < links.length; i++) {
+          var el = links[i];
+          if (el.getAttribute("data-store") === store) {
+            el.classList.add("is-primary");
+          } else {
+            el.classList.add("is-secondary");
+          }
+        }
+      }
+
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod|Macintosh/i.test(ua)) {
+        markPrimary("apple");
+      } else if (/Huawei|Honor|Harmony/i.test(ua)) {
+        markPrimary("honor");
+      } else if (/Samsung|SM-/i.test(ua)) {
+        markPrimary("samsung");
+      } else if (/Miui|Xiaomi|Redmi|BlackShark/i.test(ua)) {
+        markPrimary("xiaomi");
+      } else {
+        markPrimary("apple");
+      }
+
+      // Universal Links handle installed users; scheme is a short fallback.
+      window.location.href = "chengyuplanet://open";
+      setTimeout(function () {
+        hint.textContent = "没有自动打开的话，点「打开成语星球」，或直接下载。";
+      }, 1200);
+    })();
+  </script>
+</body>
+</html>
