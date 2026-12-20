@@ -51,6 +51,7 @@
         samsung: "https://galaxystore.samsung.com/detail/000009390971",
         honor: "https://appgallery.huawei.com/app/C104602747"
       };
+      var APPLE_ITMS = "itms-apps://apps.apple.com/cn/app/id6825685699";
 
       var params = new URLSearchParams(window.location.search);
       var text = (params.get("t") || "").trim();
@@ -85,14 +86,31 @@
       function goStore(store) {
         var httpsUrl = STORES[store] || STORES.apple;
         if (store === "apple") {
-          // App Store app scheme first; HTTPS fallback if the scheme is ignored.
-          window.location.href = "itms-apps://apps.apple.com/cn/app/id6825685699";
+          window.location.href = APPLE_ITMS;
           setTimeout(function () {
             if (!document.hidden) window.location.replace(httpsUrl);
           }, 500);
           return;
         }
         window.location.replace(httpsUrl);
+      }
+
+      /**
+       * Try custom scheme first. Only open the store if we are still on this
+       * page after the wait — meaning the app did not take over.
+       * Check document.hidden at timeout time (not a sticky flag), so a brief
+       * “无法打开” flicker on iOS does not cancel the store redirect, and a
+       * successful app open still skips the store.
+       */
+      function tryAppThenStore(scheme, store) {
+        hint.hidden = false;
+        hint.textContent = "正在打开成语星球…";
+        window.location.href = scheme;
+        setTimeout(function () {
+          if (document.hidden) return;
+          hint.textContent = "正在前往应用商店…";
+          goStore(store);
+        }, 1800);
       }
 
       var store = pickStore();
@@ -107,7 +125,7 @@
         } else {
           title.textContent = text;
           document.title = text + " — 成语星球";
-          lead.textContent = "微信内无法直接跳转 App Store，请用 Safari 打开本链接。";
+          lead.textContent = "微信内请用 Safari 打开本链接，以便打开 App 或前往商店。";
         }
         return;
       }
@@ -116,14 +134,13 @@
         title.textContent = "链接无效";
         lead.innerHTML = "缺少成语参数。请打开 <a href=\"/chengyu/download/\">下载页</a>，或查看 <a href=\"/chengyu/support/\">技术支持</a>。";
         document.title = "链接无效 — 成语星球";
-        setTimeout(function () { goStore(store); }, 600);
+        setTimeout(function () { goStore(store); }, 800);
         return;
       }
 
       title.textContent = text;
       document.title = text + " — 成语星球";
-      lead.textContent = "正在打开「" + text + "」。未安装将跳转到应用商店。";
-      hint.hidden = false;
+      lead.textContent = "正在打开「" + text + "」。若未安装，将跳转到应用商店。";
 
       var scheme = "chengyuplanet://idiom/" + encodeURIComponent(text);
       var openLink = document.createElement("a");
@@ -133,29 +150,7 @@
       openLink.style.marginTop = "8px";
       list.parentNode.insertBefore(openLink, list);
 
-      // iOS: this page only loads when Universal Link did not open the app
-      // (usually not installed). Custom scheme then pops “无法打开” and can
-      // cancel the store redirect — so go straight to App Store.
-      if (isIOS) {
-        hint.textContent = "正在前往 App Store…";
-        goStore("apple");
-        return;
-      }
-
-      var leftForApp = false;
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) leftForApp = true;
-      });
-      window.addEventListener("pagehide", function () {
-        leftForApp = true;
-      });
-
-      window.location.href = scheme;
-      setTimeout(function () {
-        if (leftForApp || document.hidden) return;
-        hint.textContent = "正在前往应用商店…";
-        goStore(store);
-      }, 1400);
+      tryAppThenStore(scheme, store);
     })();
   </script>
 </body>

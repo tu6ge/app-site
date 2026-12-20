@@ -53,6 +53,7 @@
         samsung: "https://galaxystore.samsung.com/detail/000009390971",
         honor: "https://appgallery.huawei.com/app/C104602747"
       };
+      var APPLE_ITMS = "itms-apps://apps.apple.com/cn/app/id6825685699";
 
       var list = document.getElementById("store-list");
       var hint = document.getElementById("open-hint");
@@ -83,13 +84,23 @@
       function goStore(store) {
         var httpsUrl = STORES[store] || STORES.apple;
         if (store === "apple") {
-          window.location.href = "itms-apps://apps.apple.com/cn/app/id6825685699";
+          window.location.href = APPLE_ITMS;
           setTimeout(function () {
             if (!document.hidden) window.location.replace(httpsUrl);
           }, 500);
           return;
         }
         window.location.replace(httpsUrl);
+      }
+
+      function tryAppThenStore(scheme, store) {
+        hint.textContent = "正在打开成语星球…";
+        window.location.href = scheme;
+        setTimeout(function () {
+          if (document.hidden) return;
+          hint.textContent = "正在前往应用商店…";
+          goStore(store);
+        }, 1800);
       }
 
       var store = pickStore();
@@ -100,28 +111,7 @@
         return;
       }
 
-      // iOS: landing page means Universal Link did not open the app — go to App Store.
-      // Skipping custom scheme avoids the “无法打开” alert that blocks the redirect.
-      if (isIOS) {
-        hint.textContent = "正在前往 App Store…";
-        goStore("apple");
-        return;
-      }
-
-      var leftForApp = false;
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) leftForApp = true;
-      });
-      window.addEventListener("pagehide", function () {
-        leftForApp = true;
-      });
-
-      window.location.href = "chengyuplanet://open";
-      setTimeout(function () {
-        if (leftForApp || document.hidden) return;
-        hint.textContent = "正在前往应用商店…";
-        goStore(store);
-      }, 1400);
+      tryAppThenStore("chengyuplanet://open", store);
     })();
   </script>
 </body>
