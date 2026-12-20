@@ -81,11 +81,24 @@
       }
 
       function goStore(store) {
-        window.location.replace(STORES[store] || STORES.apple);
+        var httpsUrl = STORES[store] || STORES.apple;
+        if (store === "apple") {
+          window.location.href = "itms-apps://apps.apple.com/cn/app/id6825685699";
+          setTimeout(function () {
+            if (!document.hidden) window.location.replace(httpsUrl);
+          }, 500);
+          return;
+        }
+        window.location.replace(httpsUrl);
       }
 
       var store = pickStore();
       markPrimary(store);
+
+      if (/MicroMessenger|QQ\//i.test(ua)) {
+        hint.textContent = "请点右上角 ··· 选择「在 Safari 中打开」，再继续；或直接点下方商店按钮。";
+        return;
+      }
 
       // iOS: landing page means Universal Link did not open the app — go to App Store.
       // Skipping custom scheme avoids the “无法打开” alert that blocks the redirect.
